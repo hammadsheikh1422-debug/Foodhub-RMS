@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodHub RMS</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">Food<span>Hub</span> RMS</a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#dashboard">Dashboard</a>
+        <button type="button" class="btn-cart" onclick="openModal('cart-modal')">
+          Cart (<span id="cart-count">0</span>)
+        </button>
+      </nav>
+      <div id="nav-auth"></div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Fresh Food, Simple Ordering</h1>
+        <p>Browse our menu, place dine-in, takeaway, or delivery orders, and manage restaurant operations easily.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Order Now</a>
+          <button type="button" class="btn btn-outline" onclick="openReservationModal()">Reserve Table</button>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="FoodHub Meal" class="hero-img" />
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Our Menu</h2>
+        <input type="text" id="search-input" class="input search-box" placeholder="Enter dish name to search..." oninput="renderMenu()" />
+      </div>
+      <div id="category-tabs" class="tabs"></div>
+      <div id="menu-grid" class="menu-grid"></div>
+    </div>
+  </section>
+
+  <!-- ROLE DASHBOARD (ADMIN / STAFF / CUSTOMER) -->
+  <section id="dashboard" class="section bg-alt">
+    <div class="container" id="dashboard-root"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>FoodHub RMS</h3>
+        <p>Complete Restaurant Management System serving Islamabad since 1998. Fresh ingredients, rapid delivery, and warm hospitality.</p>
+      </div>
+      <div>
+        <h4>Quick Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu Catalog</a></li>
+          <li><a href="#dashboard">Role Dashboards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Opening Hours</h4>
+        <ul>
+          <li>Mon - Thu: 12:00 PM - 12:00 AM</li>
+          <li>Fri - Sun: 12:00 PM - 01:30 AM</li>
+          <li>Dine-in &bull; Takeaway &bull; Delivery</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <ul>
+          <li>Jinnah Avenue, Blue Area, Islamabad</li>
+          <li>051-1234567 / 0300-1112233</li>
+          <li>support@foodhub.pk</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 FoodHub Restaurant Management System. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- LOGIN / REGISTER MODAL -->
+  <div id="auth-modal" class="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="auth-heading">Sign In</h3>
+        <button type="button" class="close-btn" onclick="closeModal('auth-modal')">&times;</button>
+      </div>
+      <div class="tabs">
+        <button type="button" id="tab-login" class="active" onclick="switchAuth('login')">Login</button>
+        <button type="button" id="tab-register" onclick="switchAuth('register')">Register</button>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="login-email" class="input" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" class="input" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+
+      <form id="register-form" onsubmit="handleRegister(event)" style="display:none;">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reg-name" class="input" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="reg-email" class="input" placeholder="Enter your email address" required />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="text" id="reg-phone" class="input" placeholder="Enter your phone number" required />
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" id="reg-address" class="input" placeholder="Enter your address" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="reg-password" class="input" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CART MODAL -->
+  <div id="cart-modal" class="modal">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h3>Shopping Cart</h3>
+        <button type="button" class="close-btn" onclick="closeModal('cart-modal')">&times;</button>
+      </div>
+      <div id="cart-body"></div>
+    </div>
+  </div>
+
+  <!-- RESERVATION MODAL -->
+  <div id="res-modal" class="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Reserve a Table</h3>
+        <button type="button" class="close-btn" onclick="closeModal('res-modal')">&times;</button>
+      </div>
+      <form onsubmit="handleReserve(event)">
+        <div class="form-group">
+          <label>Select Table</label>
+          <select id="res-table" class="input"></select>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="res-date" class="input" required />
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <select id="res-time" class="input">
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="08:00 PM" selected>08:00 PM</option>
+            <option value="10:00 PM">10:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Guests</label>
+          <input type="number" id="res-guests" class="input" placeholder="Enter number of guests" value="2" min="1" max="10" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD/EDIT MODAL -->
+  <div id="form-modal" class="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="form-modal-title">Manage Item</h3>
+        <button type="button" class="close-btn" onclick="closeModal('form-modal')">&times;</button>
+      </div>
+      <div id="form-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
